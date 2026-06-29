@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Music Player</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="player-container">
+        <!-- 主播放器界面 -->
+        <div class="player-main">
+            <!-- 专辑封面区域 -->
+            <div class="album-section">
+                <div class="album-cover-wrapper">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23667eea;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23764ba2;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='200' fill='url(%23grad)'/%3E%3Ccircle cx='100' cy='100' r='60' fill='%23ffffff' opacity='0.2'/%3E%3Ccircle cx='100' cy='100' r='20' fill='%23ffffff' opacity='0.3'/%3E%3C/svg%3E" 
+                         alt="Album Cover" 
+                         class="album-cover"
+                         id="albumCover">
+                    <div class="album-overlay">
+                        <div class="music-note">🎵</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 歌曲信息区域 -->
+            <div class="song-info-section">
+                <h1 class="song-title" id="songTitle">Night Dreams</h1>
+                <p class="artist-name" id="artistName">Electronic Vibes</p>
+                <div class="album-name" id="albumName">Midnight Sessions</div>
+            </div>
+
+            <!-- 进度条区域 -->
+            <div class="progress-section">
+                <div class="time-display">
+                    <span class="current-time" id="currentTime">0:00</span>
+                    <span class="total-time" id="totalTime">3:45</span>
+                </div>
+                <div class="progress-bar-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                        <div class="progress-handle" id="progressHandle"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 播放控制区域 -->
+            <div class="controls-section">
+                <div class="control-buttons">
+                    <button class="control-btn mode-btn" id="shuffleBtn" title="随机播放" aria-label="Toggle shuffle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="control-btn nav-btn" id="prevBtn" title="上一曲" aria-label="Previous track">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="control-btn play-btn" id="playBtn" title="播放/暂停" aria-label="Play/Pause">
+                        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="control-btn nav-btn" id="nextBtn" title="下一曲" aria-label="Next track">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                        </svg>
+                    </button>
+                    
+                    <button class="control-btn mode-btn" id="repeatBtn" title="循环模式" aria-label="Toggle repeat">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 1l4 4-4 4"/>
+                            <path d="M3 11V9a4 4 0 014-4h14"/>
+                            <path d="M7 23l-4-4 4-4"/>
+                            <path d="M21 13v2a4 4 0 01-4 4H3"/>
+                        </svg>
+                        <span class="repeat-indicator" id="repeatIndicator">1</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 音量控制区域 -->
+            <div class="volume-section">
+                <button class="volume-btn" id="volumeBtn" title="静音" aria-label="Toggle mute">
+                    <svg class="volume-high" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+                    </svg>
+                    <svg class="volume-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                        <line x1="23" y1="9" x2="17" y2="15"/>
+                        <line x1="17" y1="9" x2="23" y2="15"/>
+                    </svg>
+                </button>
+                <div class="volume-slider-container">
+                    <input type="range" 
+                           class="volume-slider" 
+                           id="volumeSlider" 
+                           min="0" 
+                           max="100" 
+                           value="75"
+                           aria-label="Volume control">
+                </div>
+            </div>
+
+            <!-- 播放列表按钮 -->
+            <div class="playlist-toggle-section">
+                <button class="playlist-btn" id="playlistToggle" title="播放列表" aria-label="Toggle playlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="8" y1="6" x2="21" y2="6"/>
+                        <line x1="8" y1="12" x2="21" y2="12"/>
+                        <line x1="8" y1="18" x2="21" y2="18"/>
+                        <line x1="3" y1="6" x2="3.01" y2="6"/>
+                        <line x1="3" y1="12" x2="3.01" y2="12"/>
+                        <line x1="3" y1="18" x2="3.01" y2="18"/>
+                    </svg>
+                    <span class="playlist-count" id="playlistCount">5</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 播放列表面板 -->
+        <div class="playlist-panel" id="playlistPanel">
+            <div class="playlist-header">
+                <h2>播放列表</h2>
+                <button class="close-playlist" id="closePlaylist" aria-label="Close playlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="playlist-content" id="playlistContent">
+                <!-- 播放列表项将通过JavaScript动态生成 -->
+            </div>
+        </div>
+
+        <!-- 遮罩层 -->
+        <div class="overlay" id="overlay"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
